@@ -3,13 +3,14 @@
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:findcribs/components/constants.dart';
 import 'package:findcribs/screens/product_details/photo_view_preview.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -205,10 +206,7 @@ class _ProductMainDetailsState extends State<ProductMainDetails> {
                                       width: 1000,
                                       progressIndicatorBuilder:
                                           (context, url, downloadProgress) =>
-                                              JumpingDotsProgressIndicator(
-                                        fontSize: 20.0,
-                                        color: Colors.blue,
-                                      ),
+                                              appLoader(),
                                       errorWidget: (context, url, error) =>
                                           const Icon(Icons.error),
                                     ),

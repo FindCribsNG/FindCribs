@@ -16,7 +16,7 @@ Future<List<PreviousMessageModel>> getPreviousChat(id) async {
   final response = await http.get(
     Uri.parse("$baseUrl/chat/previous-chat-messages/2"),
     headers: {
-      "Authorization": "Bearer $token",
+      "Authorization": "$token",
     },
   );
   if (response.statusCode == 201) {

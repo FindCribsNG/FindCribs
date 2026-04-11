@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../models/chat_list_model.dart';
@@ -19,11 +20,18 @@ class GetAllChatController extends GetxController {
     super.onInit();
   }
 
-  handleGetMessage() {
+  handleGetMessage() async {
     getChat = getMessageList();
+    debugPrint("Getting Chats New is $getChat");
+    List<ChatMessageModel> chatList = [];
+    chatList = await getChat;
+    debugPrint("Getting Chats New is Decoded Chat List $chatList");
     getChat.then((chats) {
       allAvailableChats.value = myMessage.value = chats;
-
+      debugPrint(
+          "Getting Chats New is All available chats Length ${chats.length}");
+      // Safe sorting that handles null lastMessage or createdAt
+      // allAvailableChats.sort(
       // Safe sorting that handles null lastMessage or createdAt
       allAvailableChats.sort((a, b) {
         // Handle cases where lastMessage might be null

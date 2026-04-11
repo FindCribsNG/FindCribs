@@ -1,9 +1,9 @@
+import 'package:findcribs/components/constants.dart';
 import 'package:findcribs/models/house_list_model.dart';
 import 'package:findcribs/models/my_listing_model.dart';
 import 'package:findcribs/service/saved_list_service.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:progress_indicators/progress_indicators.dart';
 
 import '../../active_listing/category/single_property_status.dart';
 
@@ -59,23 +59,24 @@ class _SavedListingForEstateMarketState
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  CollectionSlideTransition(
-                    children: const <Widget>[
-                      CircleAvatar(
-                        backgroundColor: Colors.blue,
-                        radius: 12,
-                      ),
-                      CircleAvatar(
-                        backgroundColor: Colors.red,
-                        radius: 12,
-                      ),
-                      CircleAvatar(
-                        backgroundColor: Colors.yellow,
-                        radius: 12,
-                      ),
-                    ],
-                  ),
-                  FadingText('Loading...'),
+                  appLoader()
+                  // CollectionSlideTransition(
+                  //   children: const <Widget>[
+                  //     CircleAvatar(
+                  //       backgroundColor: Colors.blue,
+                  //       radius: 12,
+                  //     ),
+                  //     CircleAvatar(
+                  //       backgroundColor: Colors.red,
+                  //       radius: 12,
+                  //     ),
+                  //     CircleAvatar(
+                  //       backgroundColor: Colors.yellow,
+                  //       radius: 12,
+                  //     ),
+                  //   ],
+                  // ),
+                  // FadingText('Loading...'),
                 ],
               ),
             )

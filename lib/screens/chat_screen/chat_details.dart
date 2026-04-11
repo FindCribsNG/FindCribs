@@ -2,6 +2,7 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'package:findcribs/components/constants.dart';
 import 'package:findcribs/controller/get_chat_controller.dart';
 import 'package:findcribs/controller/get_single_property_listing.dart';
 import 'package:findcribs/main.dart';
@@ -13,10 +14,10 @@ import 'package:findcribs/screens/product_details/product_details.dart';
 import 'package:findcribs/service/get_chat_service.dart';
 import 'package:findcribs/service/user_profile_service.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:flutter_keyboard_visibility_temp_fork/flutter_keyboard_visibility_temp_fork.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:url_launcher/url_launcher.dart' as launchUrl;
@@ -651,8 +652,7 @@ class _ChatItemState extends State<ChatItem> {
                       children: [
                         widget.realReceiverId != widget.senderId
                             ? widget.status == 'pending'
-                                ? JumpingDotsProgressIndicator(
-                                    color: Colors.white)
+                                ? appLoader()
                                 : Stack(
                                     clipBehavior: Clip.none,
                                     children: [
@@ -669,8 +669,7 @@ class _ChatItemState extends State<ChatItem> {
                                     ],
                                   )
                             : widget.status == 'pending'
-                                ? JumpingDotsProgressIndicator(
-                                    color: Colors.white)
+                                ? appLoader()
                                 : Stack(
                                     children: [
                                       Image.asset(

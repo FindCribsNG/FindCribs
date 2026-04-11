@@ -26,7 +26,6 @@ Future<List<UserUnFavouritedAgentModel>> getAllAgentList() async {
         .map((e) => UserUnFavouritedAgentModel.fromJson(e))
         .toList();
   } else {
-
     print(response.statusCode);
     throw Exception(response.statusCode);
   }

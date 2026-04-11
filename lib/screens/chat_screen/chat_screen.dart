@@ -2,6 +2,7 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:findcribs/components/constants.dart';
 import 'package:findcribs/controller/get_chat_controller.dart';
 import 'package:findcribs/controller/get_profile_controller.dart';
 import 'package:findcribs/controller/socket_controller.dart';
@@ -9,7 +10,6 @@ import 'package:findcribs/models/chat_list_model.dart';
 import 'package:findcribs/models/user_profile_information_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:progress_indicators/progress_indicators.dart';
 
 import 'package:socket_io_client/socket_io_client.dart';
 // ignore: library_prefixes
@@ -164,22 +164,23 @@ class _ChatListState extends State<ChatList> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  CollectionSlideTransition(
-                    children: const <Widget>[
-                      CircleAvatar(
-                        backgroundColor: Colors.blue,
-                        radius: 3,
-                      ),
-                      CircleAvatar(
-                        backgroundColor: Colors.red,
-                        radius: 3,
-                      ),
-                      CircleAvatar(
-                        backgroundColor: Colors.yellow,
-                        radius: 3,
-                      ),
-                    ],
-                  ),
+                  // CollectionSlideTransition(
+                  //   children: const <Widget>[
+                  //     CircleAvatar(
+                  //       backgroundColor: Colors.blue,
+                  //       radius: 3,
+                  //     ),
+                  //     CircleAvatar(
+                  //       backgroundColor: Colors.red,
+                  //       radius: 3,
+                  //     ),
+                  //     CircleAvatar(
+                  //       backgroundColor: Colors.yellow,
+                  //       radius: 3,
+                  //     ),
+                  //   ],
+                  // ),
+                  appLoader()
                 ],
               ),
             )
@@ -320,7 +321,7 @@ class _ChatListState extends State<ChatList> {
                                                   imageUrl: receiverImage,
                                                   progressIndicatorBuilder:
                                                       (context, url, progress) {
-                                                    return JumpingDotsProgressIndicator();
+                                                    return appLoader();
                                                   }),
                                             ),
                                             Positioned(

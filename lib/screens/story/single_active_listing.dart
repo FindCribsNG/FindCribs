@@ -1,9 +1,7 @@
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:custom_pop_up_menu/custom_pop_up_menu.dart';
+import 'package:findcribs/components/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:progress_indicators/progress_indicators.dart';
-
 
 class SingleActiveListing extends StatefulWidget {
   final List? image;
@@ -87,11 +85,7 @@ class _SingleActiveListingState extends State<SingleActiveListing> {
                           fit: BoxFit.cover,
                           width: 126,
                           progressIndicatorBuilder:
-                              (context, url, downloadProgress) =>
-                                  JumpingDotsProgressIndicator(
-                            fontSize: 20.0,
-                            color: Colors.blue,
-                          ),
+                              (context, url, downloadProgress) => appLoader(),
                           errorWidget: (context, url, error) =>
                               const Icon(Icons.error),
                         ),

@@ -4,7 +4,8 @@ import 'package:findcribs/models/most_favourited_model.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<List<MostFavouritedModel>> getFavouriteAgentList(String? favouritedBy) async {
+Future<List<MostFavouritedModel>> getFavouriteAgentList(
+    String? favouritedBy) async {
   // var token = "be2dc9cdded61704c07c7e67eb8971f5f434e6a6";
   final prefs = await SharedPreferences.getInstance();
 

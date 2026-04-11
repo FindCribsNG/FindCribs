@@ -2,7 +2,7 @@ import 'package:findcribs/screens/listing_process/listing/components/estate_mark
 import 'package:findcribs/screens/listing_process/listing/components/rent/rent1.dart';
 import 'package:findcribs/screens/listing_process/listing/components/sale/sale4_stepper.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:flutter_keyboard_visibility_temp_fork/flutter_keyboard_visibility_temp_fork.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 // ignore: must_be_immutable
@@ -172,7 +172,7 @@ class _Sale4State extends State<Sale4> with SingleTickerProviderStateMixin {
                   child: TabBarView(
                       physics: const NeverScrollableScrollPhysics(),
                       controller: _tabController,
-                      children:const [
+                      children: const [
                         Rent1(),
                         Sale4Stepper(),
                         EstateMarket()
@@ -192,5 +192,4 @@ class _Sale4State extends State<Sale4> with SingleTickerProviderStateMixin {
 // || Tab one for Rent ||
 
 // || Tab two for sales ||
-
 }

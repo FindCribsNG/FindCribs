@@ -1,8 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:findcribs/components/constants.dart';
 import 'package:findcribs/controller/delete_story_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 // import 'package:video_player/video_player.dart';
 
 class SingleStory extends StatefulWidget {
@@ -63,10 +64,7 @@ class _SingleStoryState extends State<SingleStory> {
                   width: 1000,
                   height: 200,
                   progressIndicatorBuilder: (context, url, downloadProgress) =>
-                      JumpingDotsProgressIndicator(
-                    fontSize: 20.0,
-                    color: Colors.blue,
-                  ),
+                      appLoader(),
                   errorWidget: (context, url, error) => const Icon(Icons.error),
                 ),
                 Positioned(

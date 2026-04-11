@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:timeago/timeago.dart' as timeago;
@@ -158,23 +158,24 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  CollectionSlideTransition(
-                    children: const <Widget>[
-                      CircleAvatar(
-                        backgroundColor: Colors.blue,
-                        radius: 12,
-                      ),
-                      CircleAvatar(
-                        backgroundColor: Colors.red,
-                        radius: 12,
-                      ),
-                      CircleAvatar(
-                        backgroundColor: Colors.yellow,
-                        radius: 12,
-                      ),
-                    ],
-                  ),
-                  FadingText('Loading...'),
+                  appLoader()
+                  // CollectionSlideTransition(
+                  //   children: const <Widget>[
+                  //     CircleAvatar(
+                  //       backgroundColor: Colors.blue,
+                  //       radius: 12,
+                  //     ),
+                  //     CircleAvatar(
+                  //       backgroundColor: Colors.red,
+                  //       radius: 12,
+                  //     ),
+                  //     CircleAvatar(
+                  //       backgroundColor: Colors.yellow,
+                  //       radius: 12,
+                  //     ),
+                  //   ],
+                  // ),
+                  // FadingText('Loading...'),
                 ],
               ),
             )

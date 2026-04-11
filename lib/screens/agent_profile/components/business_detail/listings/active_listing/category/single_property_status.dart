@@ -10,7 +10,7 @@ import 'package:findcribs/models/my_listing_model.dart';
 import 'package:findcribs/screens/listing_process/listing/edit_listing/estate_market_edit/estate_market_edit.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../../../../controller/edit_rent_listing_controller.dart';
@@ -115,11 +115,7 @@ class _SinglePropertyStatusState extends State<SinglePropertyStatus> {
                           fit: BoxFit.cover,
                           width: 126,
                           progressIndicatorBuilder:
-                              (context, url, downloadProgress) =>
-                                  JumpingDotsProgressIndicator(
-                            fontSize: 20.0,
-                            color: Colors.blue,
-                          ),
+                              (context, url, downloadProgress) => appLoader(),
                           errorWidget: (context, url, error) =>
                               const Icon(Icons.error),
                         ),

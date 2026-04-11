@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:findcribs/components/constants.dart';
 import 'package:findcribs/screens/product_details/product_details.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:progress_indicators/progress_indicators.dart';
 
 import '../../models/house_list_model.dart';
 import '../../service/get_agent_listings.dart';
@@ -73,22 +73,23 @@ class SalesScreenState extends State<SalesScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    CollectionSlideTransition(
-                      children: const <Widget>[
-                        CircleAvatar(
-                          backgroundColor: Colors.blue,
-                          radius: 6,
-                        ),
-                        CircleAvatar(
-                          backgroundColor: Colors.red,
-                          radius: 6,
-                        ),
-                        CircleAvatar(
-                          backgroundColor: Colors.yellow,
-                          radius: 6,
-                        ),
-                      ],
-                    ),
+                    // CollectionSlideTransition(
+                    //   children: const <Widget>[
+                    //     CircleAvatar(
+                    //       backgroundColor: Colors.blue,
+                    //       radius: 6,
+                    //     ),
+                    //     CircleAvatar(
+                    //       backgroundColor: Colors.red,
+                    //       radius: 6,
+                    //     ),
+                    //     CircleAvatar(
+                    //       backgroundColor: Colors.yellow,
+                    //       radius: 6,
+                    //     ),
+                    //   ],
+                    // ),
+                    appLoader()
                   ],
                 ),
               )
@@ -243,10 +244,7 @@ class SalesScreenState extends State<SalesScreen> {
                                         width: 1000,
                                         progressIndicatorBuilder:
                                             (context, url, downloadProgress) =>
-                                                JumpingDotsProgressIndicator(
-                                          fontSize: 20.0,
-                                          color: Colors.blue,
-                                        ),
+                                                appLoader(),
                                         errorWidget: (context, url, error) =>
                                             const Icon(Icons.error),
                                       ),
@@ -300,10 +298,7 @@ class SalesScreenState extends State<SalesScreen> {
                                         width: 1000,
                                         progressIndicatorBuilder:
                                             (context, url, downloadProgress) =>
-                                                JumpingDotsProgressIndicator(
-                                          fontSize: 20.0,
-                                          color: Colors.blue,
-                                        ),
+                                                appLoader(),
                                         errorWidget: (context, url, error) =>
                                             const Icon(Icons.error),
                                       ),

@@ -6,7 +6,7 @@ import 'package:findcribs/screens/product_details/product_more_details.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:sliding_up_panel/sliding_up_panel.dart';
+import 'package:sliding_up_panel2/sliding_up_panel2.dart';
 
 import '../../controller/panel_controller.dart';
 
@@ -126,7 +126,7 @@ class _ProductDetailsState extends State<ProductDetails> {
             ),
           ),
           //// product more details start ////
-          panel: ProductMoreDetails(id: widget.id),
+          panelBuilder: () => ProductMoreDetails(id: widget.id),
           //// product more details ends ////
 
           /// product main details start ///

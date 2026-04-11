@@ -1,6 +1,6 @@
 import 'package:findcribs/screens/listing_process/listing/components/sale/sale3_stepper.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:flutter_keyboard_visibility_temp_fork/flutter_keyboard_visibility_temp_fork.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../estate_market.dart';
@@ -8,10 +8,8 @@ import '../rent/rent2_stepper.dart';
 
 // ignore: must_be_immutable
 class Sale3 extends StatefulWidget {
-
   const Sale3({
     super.key,
-
   });
 
   @override
@@ -38,7 +36,7 @@ class _Sale3State extends State<Sale3> with SingleTickerProviderStateMixin {
     _tabController.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return KeyboardDismissOnTap(
@@ -101,7 +99,7 @@ class _Sale3State extends State<Sale3> with SingleTickerProviderStateMixin {
                         // isScrollable: false,
                         unselectedLabelColor: Colors.black,
                         // indicatorSize: TabBarIndicatorSize.label,
-      
+
                         indicator: BoxDecoration(
                             color: const Color(0xFF0072BA),
                             borderRadius: BorderRadius.circular(5)),
@@ -176,10 +174,8 @@ class _Sale3State extends State<Sale3> with SingleTickerProviderStateMixin {
                       controller: _tabController,
                       children: const [
                         Rent2Stepper(),
-                        Sale3Stepper(
-        
-                        ),
-                     EstateMarket(),
+                        Sale3Stepper(),
+                        EstateMarket(),
                       ]),
                 )
               ],
@@ -196,5 +192,4 @@ class _Sale3State extends State<Sale3> with SingleTickerProviderStateMixin {
 // || Tab one for Rent ||
 
 // || Tab two for sales ||
-
 }

@@ -6,7 +6,7 @@ import 'package:findcribs/screens/listing_process/listing/components/sale/sale4_
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:flutter_keyboard_visibility_temp_fork/flutter_keyboard_visibility_temp_fork.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:multi_select_flutter/dialog/multi_select_dialog_field.dart';
@@ -230,11 +230,13 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                             ),
                             Obx(
                               () => Visibility(
-                                visible: saleListingController.state.string == ''
-                                    ? false
-                                    : true,
+                                visible:
+                                    saleListingController.state.string == ''
+                                        ? false
+                                        : true,
                                 child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       const Text("LGA"),
                                       InkWell(
@@ -254,7 +256,8 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                                             padding: const EdgeInsets.all(18.0),
                                             child: Row(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment.spaceBetween,
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
                                               children: [
                                                 Text(saleListingController
                                                     .lga.string),
@@ -292,7 +295,8 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                                           value.toString();
                                     },
                                     style: TextStyle(
-                                      color: context.textTheme.bodyMedium!.color,
+                                      color:
+                                          context.textTheme.bodyMedium!.color,
                                       fontFamily: "RedHatDisplay",
                                     ),
                                     decoration: InputDecoration(
@@ -311,7 +315,8 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                                       FormBuilderValidators.numeric()
                                     ]),
                                     style: TextStyle(
-                                      color: context.textTheme.bodyMedium!.color,
+                                      color:
+                                          context.textTheme.bodyMedium!.color,
                                       fontFamily: "RedHatDisplay",
                                     ),
                                     initialValue:
@@ -345,7 +350,8 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                                           value.toString();
                                     },
                                     style: TextStyle(
-                                      color: context.textTheme.bodyMedium!.color,
+                                      color:
+                                          context.textTheme.bodyMedium!.color,
                                       fontFamily: "RedHatDisplay",
                                     ),
                                     decoration: InputDecoration(
@@ -370,7 +376,8 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                                           value.toString();
                                     },
                                     style: TextStyle(
-                                      color: context.textTheme.bodyMedium!.color,
+                                      color:
+                                          context.textTheme.bodyMedium!.color,
                                       fontFamily: "RedHatDisplay",
                                     ),
                                     decoration: InputDecoration(
@@ -405,7 +412,8 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                                           value.toString();
                                     },
                                     style: TextStyle(
-                                      color: context.textTheme.bodyMedium!.color,
+                                      color:
+                                          context.textTheme.bodyMedium!.color,
                                       fontFamily: "RedHatDisplay",
                                     ),
                                     validator: FormBuilderValidators.compose([
@@ -440,7 +448,8 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                                           value.toString();
                                     },
                                     style: TextStyle(
-                                      color: context.textTheme.bodyMedium!.color,
+                                      color:
+                                          context.textTheme.bodyMedium!.color,
                                       fontFamily: "RedHatDisplay",
                                     ),
                                     validator: FormBuilderValidators.compose([
@@ -478,7 +487,8 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                                           value.toString();
                                     },
                                     style: TextStyle(
-                                      color: context.textTheme.bodyMedium!.color,
+                                      color:
+                                          context.textTheme.bodyMedium!.color,
                                       fontFamily: "RedHatDisplay",
                                     ),
                                     validator: FormBuilderValidators.compose([
@@ -513,7 +523,8 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                                           value.toString();
                                     },
                                     style: TextStyle(
-                                      color: context.textTheme.bodyMedium!.color,
+                                      color:
+                                          context.textTheme.bodyMedium!.color,
                                       fontFamily: "RedHatDisplay",
                                     ),
                                     validator: FormBuilderValidators.compose([
@@ -535,7 +546,8 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                               selectedItemsTextStyle:
                                   TextStyle(color: context.iconColor),
                               dialogWidth: MediaQuery.of(context).size.width,
-                              itemsTextStyle: TextStyle(color: context.iconColor),
+                              itemsTextStyle:
+                                  TextStyle(color: context.iconColor),
                               buttonIcon: const Icon(
                                 Icons.check_box,
                                 color: kPrimary,
@@ -603,9 +615,11 @@ class _Sale3StepperState extends State<Sale3Stepper> {
                                     child: Padding(
                                       padding: EdgeInsets.only(
                                         left:
-                                            MediaQuery.of(context).size.width / 5,
+                                            MediaQuery.of(context).size.width /
+                                                5,
                                         right:
-                                            MediaQuery.of(context).size.width / 5,
+                                            MediaQuery.of(context).size.width /
+                                                5,
                                         top: 4.5,
                                         bottom: 4.5,
                                       ),

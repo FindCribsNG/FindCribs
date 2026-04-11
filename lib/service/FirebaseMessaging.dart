@@ -83,7 +83,7 @@ class FirebaseMessagings {
 
       var prefs = await SharedPreferences.getInstance();
       var token = await firebaseMessaging.getToken();
-      print("fcmToken, $token");
+      print("fcmToken,Bearer $token");
       prefs.setString('fcmToken', token.toString());
 
       FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {});

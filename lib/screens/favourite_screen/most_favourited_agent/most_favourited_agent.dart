@@ -7,7 +7,7 @@ import 'package:findcribs/service/most_favourited_agent_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
@@ -21,7 +21,7 @@ class MostFavouritedAgent extends StatefulWidget {
 }
 
 class _MostFavouritedAgentState extends State<MostFavouritedAgent> {
-    late Future<List<MostFavouritedModel>> allAgentList;
+  late Future<List<MostFavouritedModel>> allAgentList;
   List<MostFavouritedModel>? allAgents = [];
 
   bool isLoading = true;
@@ -143,22 +143,23 @@ class _MostFavouritedAgentState extends State<MostFavouritedAgent> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                CollectionSlideTransition(
-                                  children: const <Widget>[
-                                    CircleAvatar(
-                                      backgroundColor: Colors.blue,
-                                      radius: 6,
-                                    ),
-                                    CircleAvatar(
-                                      backgroundColor: Colors.red,
-                                      radius: 6,
-                                    ),
-                                    CircleAvatar(
-                                      backgroundColor: Colors.yellow,
-                                      radius: 6,
-                                    ),
-                                  ],
-                                ),
+                                // CollectionSlideTransition(
+                                //   children: const <Widget>[
+                                //     CircleAvatar(
+                                //       backgroundColor: Colors.blue,
+                                //       radius: 6,
+                                //     ),
+                                //     CircleAvatar(
+                                //       backgroundColor: Colors.red,
+                                //       radius: 6,
+                                //     ),
+                                //     CircleAvatar(
+                                //       backgroundColor: Colors.yellow,
+                                //       radius: 6,
+                                //     ),
+                                //   ],
+                                // ),
+                                appLoader()
                               ],
                             ),
                           )
@@ -256,6 +257,7 @@ class _MostFavouritedAgentState extends State<MostFavouritedAgent> {
           ),
         ));
   }
+
   handleFavouriteAgent(int id) async {
     setState(() {});
     var prefs = await SharedPreferences.getInstance();

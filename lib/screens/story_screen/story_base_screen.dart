@@ -8,7 +8,6 @@ import 'package:findcribs/screens/agent_profile/agent_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:photo_view/photo_view.dart';
-import 'package:progress_indicators/progress_indicators.dart';
 
 class StoryBaseScreen extends StatefulWidget {
   final List moment;
@@ -180,7 +179,7 @@ class _StoryBaseScreenState extends State<StoryBaseScreen> {
                                 imageUrl: widget.profileImg.toString(),
                                 progressIndicatorBuilder:
                                     ((context, url, progress) {
-                                  return JumpingDotsProgressIndicator();
+                                  return appLoader();
                                 }),
                               ),
                       ),

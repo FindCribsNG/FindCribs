@@ -14,7 +14,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:socket_io_client/socket_io_client.dart';
 // ignore: library_prefixes
 import 'package:socket_io_client/socket_io_client.dart' as IO;
@@ -246,10 +246,7 @@ class AgentProfileScreenState extends State<AgentProfileScreen> {
                                     height: 126,
                                     progressIndicatorBuilder:
                                         (context, url, downloadProgress) =>
-                                            JumpingDotsProgressIndicator(
-                                      fontSize: 20.0,
-                                      color: Colors.blue,
-                                    ),
+                                            appLoader(),
                                     errorWidget: (context, url, error) =>
                                         const Icon(Icons.error),
                                     imageUrl: userData.profileImg == null
@@ -662,23 +659,24 @@ class AgentProfileScreenState extends State<AgentProfileScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    CollectionSlideTransition(
-                      children: const <Widget>[
-                        CircleAvatar(
-                          backgroundColor: Colors.blue,
-                          radius: 12,
-                        ),
-                        CircleAvatar(
-                          backgroundColor: Colors.red,
-                          radius: 12,
-                        ),
-                        CircleAvatar(
-                          backgroundColor: Colors.yellow,
-                          radius: 12,
-                        ),
-                      ],
-                    ),
-                    FadingText('Loading...'),
+                    appLoader()
+                    // CollectionSlideTransition(
+                    //   children: const <Widget>[
+                    //     CircleAvatar(
+                    //       backgroundColor: Colors.blue,
+                    //       radius: 12,
+                    //     ),
+                    //     CircleAvatar(
+                    //       backgroundColor: Colors.red,
+                    //       radius: 12,
+                    //     ),
+                    //     CircleAvatar(
+                    //       backgroundColor: Colors.yellow,
+                    //       radius: 12,
+                    //     ),
+                    //   ],
+                    // ),
+                    // FadingText('Loading...'),
                   ],
                 ),
               );

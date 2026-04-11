@@ -1,10 +1,10 @@
+import 'package:findcribs/components/constants.dart';
 import 'package:findcribs/models/house_list_model.dart';
 import 'package:findcribs/models/my_listing_model.dart';
 import 'package:findcribs/screens/agent_profile/components/business_detail/listings/active_listing/category/single_property_status.dart';
 import 'package:findcribs/service/active_list_service.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:progress_indicators/progress_indicators.dart';
 
 class ActiveListingForRent extends StatefulWidget {
   const ActiveListingForRent({super.key});
@@ -55,31 +55,7 @@ class _ActiveListingForRentState extends State<ActiveListingForRent> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       child: isLoading
-          ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  CollectionSlideTransition(
-                    children: const <Widget>[
-                      CircleAvatar(
-                        backgroundColor: Colors.blue,
-                        radius: 12,
-                      ),
-                      CircleAvatar(
-                        backgroundColor: Colors.red,
-                        radius: 12,
-                      ),
-                      CircleAvatar(
-                        backgroundColor: Colors.yellow,
-                        radius: 12,
-                      ),
-                    ],
-                  ),
-                  FadingText('Loading...'),
-                ],
-              ),
-            )
+          ? appLoader()
           : filteredList.isEmpty
               ? Center(
                   child: Column(

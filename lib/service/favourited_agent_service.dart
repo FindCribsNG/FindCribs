@@ -17,7 +17,9 @@ Future<List<UserFavouriteAgentModel>> getMyFavouriteAgentList() async {
     var jsonResponse = jsonDecode(response.body);
     List agentDataList = jsonResponse['data'];
 
-    return agentDataList.map((e) => UserFavouriteAgentModel.fromJson(e)).toList();
+    return agentDataList
+        .map((e) => UserFavouriteAgentModel.fromJson(e))
+        .toList();
   } else {
     // If the server did not return a 200 OK response,
     // then throw an exception.

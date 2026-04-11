@@ -10,7 +10,6 @@ import 'package:findcribs/screens/agent_profile/components/settings/settings.dar
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nb_utils/nb_utils.dart';
-import 'package:progress_indicators/progress_indicators.dart';
 
 import '../../controller/connectivity_controller.dart';
 import '../../controller/get_profile_controller.dart';
@@ -97,10 +96,7 @@ class ProfileScreenState extends State<ProfileScreen> {
                                       height: 126,
                                       progressIndicatorBuilder:
                                           (context, url, downloadProgress) =>
-                                              JumpingDotsProgressIndicator(
-                                        fontSize: 20.0,
-                                        color: Colors.blue,
-                                      ),
+                                              appLoader(),
                                       errorWidget: (context, url, error) =>
                                           const Icon(Icons.error),
                                       imageUrl: getProfileController

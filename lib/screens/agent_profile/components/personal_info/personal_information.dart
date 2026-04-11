@@ -17,7 +17,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_cropper/image_cropper.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../controller/get_profile_controller.dart';
@@ -133,9 +133,7 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                               Stack(
                                 children: [
                                   isUploading
-                                      ? const CircularProgressIndicator(
-                                          color: Colors.blue,
-                                        )
+                                      ? appLoader()
                                       : ClipOval(
                                           child: CachedNetworkImage(
                                             fit: BoxFit.cover,
@@ -143,10 +141,7 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                                             height: 126,
                                             progressIndicatorBuilder: (context,
                                                     url, downloadProgress) =>
-                                                JumpingDotsProgressIndicator(
-                                              fontSize: 20.0,
-                                              color: Colors.blue,
-                                            ),
+                                                appLoader(),
                                             errorWidget:
                                                 (context, url, error) =>
                                                     const Icon(Icons.error),
@@ -763,23 +758,24 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        CollectionSlideTransition(
-                          children: const <Widget>[
-                            CircleAvatar(
-                              backgroundColor: Colors.blue,
-                              radius: 12,
-                            ),
-                            CircleAvatar(
-                              backgroundColor: Colors.red,
-                              radius: 12,
-                            ),
-                            CircleAvatar(
-                              backgroundColor: Colors.yellow,
-                              radius: 12,
-                            ),
-                          ],
-                        ),
-                        FadingText('Loading...'),
+                        appLoader(),
+                        // CollectionSlideTransition(
+                        //   children: const <Widget>[
+                        //     CircleAvatar(
+                        //       backgroundColor: Colors.blue,
+                        //       radius: 12,
+                        //     ),
+                        //     CircleAvatar(
+                        //       backgroundColor: Colors.red,
+                        //       radius: 12,
+                        //     ),
+                        //     CircleAvatar(
+                        //       backgroundColor: Colors.yellow,
+                        //       radius: 12,
+                        //     ),
+                        //   ],
+                        // ),
+                        // FadingText('Loading...'),
                       ],
                     ),
                   );

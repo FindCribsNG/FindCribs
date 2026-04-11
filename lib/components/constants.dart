@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 // Mobile Colors
 const mobileBackgroundColor = Color(0xffE5E5E5);
@@ -41,4 +42,9 @@ const avataImg =
 class PaystackKey {
   // test
   static const publicKey = "pk_test_07ddd5c122045aadbb59afc18f329864e73c1ed1";
+}
+
+appLoader() {
+  return LoadingAnimationWidget.fourRotatingDots(
+      color: Colors.white, size: 50.0);
 }

@@ -1,13 +1,14 @@
 // ignore_for_file: avoid_print, use_build_context_synchronously
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:findcribs/components/constants.dart';
 import 'package:findcribs/controller/user_favourited_listing_controller.dart';
 import 'package:findcribs/models/house_list_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../controller/get_single_property_listing.dart';
@@ -103,10 +104,7 @@ class _SinglePropertyState extends State<SingleProperty> {
                               filterQuality: FilterQuality.none,
                               progressIndicatorBuilder:
                                   (context, url, downloadProgress) =>
-                                      JumpingDotsProgressIndicator(
-                                fontSize: 20.0,
-                                color: Colors.blue,
-                              ),
+                                      appLoader(),
                               imageBuilder: (context, imageProvider) {
                                 return Image(
                                   image: imageProvider,

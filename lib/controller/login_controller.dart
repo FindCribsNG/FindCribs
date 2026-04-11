@@ -201,7 +201,7 @@ class LoginController extends GetxController {
     var response = await http.post(
         Uri.parse("http://18.233.168.44:5000/google-auth/oauth/verify"),
         headers: {
-          "Authorization": "Bearer $token",
+          "Authorization": "$token",
         },
         body: {
           "deviceToken": deviceToken.toString(),

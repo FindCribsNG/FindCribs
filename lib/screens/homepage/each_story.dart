@@ -1,7 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:findcribs/components/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 // import 'package:video_player/video_player.dart';
 
 class EachStory extends StatefulWidget {
@@ -82,7 +83,7 @@ class _EachStoryState extends State<EachStory> {
                           fit: BoxFit.cover,
                           imageUrl: widget.fileName,
                           progressIndicatorBuilder: ((context, url, progress) {
-                            return JumpingDotsProgressIndicator();
+                            return appLoader();
                           }),
                         ),
                       ),

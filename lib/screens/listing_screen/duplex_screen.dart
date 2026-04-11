@@ -752,7 +752,6 @@ class _DuplexScreenState extends State<DuplexScreen> {
                       builderDelegate:
                           PagedChildBuilderDelegate<HouseListModel>(
                         itemBuilder: (context, post, index) {
-                     
                           return SingleProperty(
                             listing: post,
                             comingFrom: 'Homescreen',

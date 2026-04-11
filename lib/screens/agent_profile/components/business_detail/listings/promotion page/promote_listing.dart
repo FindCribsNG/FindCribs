@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -128,10 +128,7 @@ class _PromoteListingScreenState extends State<PromoteListingScreen> {
                                 width: 126,
                                 progressIndicatorBuilder:
                                     (context, url, downloadProgress) =>
-                                        JumpingDotsProgressIndicator(
-                                  fontSize: 20.0,
-                                  color: Colors.blue,
-                                ),
+                                        appLoader(),
                                 errorWidget: (context, url, error) =>
                                     const Icon(Icons.error),
                               ),

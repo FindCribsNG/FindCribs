@@ -14,7 +14,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 // import 'package:video_player/video_player.dart';
 import 'package:url_launcher/url_launcher.dart' as launchUrl;
@@ -199,7 +199,7 @@ class _ProductMoreDetailsState extends State<ProductMoreDetails> {
                                   imageUrl: property.profilePic.toString(),
                                   progressIndicatorBuilder:
                                       ((context, url, progress) {
-                                    return JumpingDotsProgressIndicator();
+                                    return appLoader();
                                   })),
                             ),
                             const SizedBox(
@@ -746,12 +746,10 @@ class _ProductMoreDetailsState extends State<ProductMoreDetails> {
                                                   'http://campus.murraystate.edu/academic/faculty/BAtieh/House1.JPG',
                                               fit: BoxFit.cover,
                                               width: 1200,
-                                              progressIndicatorBuilder: (context,
-                                                      url, downloadProgress) =>
-                                                  JumpingDotsProgressIndicator(
-                                                fontSize: 20.0,
-                                                color: Colors.blue,
-                                              ),
+                                              progressIndicatorBuilder:
+                                                  (context, url,
+                                                          downloadProgress) =>
+                                                      appLoader(),
                                               errorWidget:
                                                   (context, url, error) =>
                                                       const Icon(Icons.error),
@@ -816,10 +814,7 @@ class _ProductMoreDetailsState extends State<ProductMoreDetails> {
                                                       progressIndicatorBuilder:
                                                           (context, url,
                                                                   downloadProgress) =>
-                                                              JumpingDotsProgressIndicator(
-                                                        fontSize: 20.0,
-                                                        color: Colors.blue,
-                                                      ),
+                                                              appLoader(),
                                                       errorWidget: (context,
                                                               url, error) =>
                                                           const Icon(
@@ -1304,12 +1299,10 @@ class _ProductMoreDetailsState extends State<ProductMoreDetails> {
                                               fit: BoxFit.cover,
                                               width: 1000,
                                               color: context.iconColor,
-                                              progressIndicatorBuilder: (context,
-                                                      url, downloadProgress) =>
-                                                  JumpingDotsProgressIndicator(
-                                                fontSize: 20.0,
-                                                color: Colors.blue,
-                                              ),
+                                              progressIndicatorBuilder:
+                                                  (context, url,
+                                                          downloadProgress) =>
+                                                      appLoader(),
                                               errorWidget:
                                                   (context, url, error) =>
                                                       const Icon(Icons.error),

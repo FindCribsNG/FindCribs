@@ -13,7 +13,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 // import 'package:form_builder_file_picker/form_builder_file_picker.dart';
 import 'package:multi_select_flutter/multi_select_flutter.dart';
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_cropper/image_cropper.dart';
@@ -325,22 +325,23 @@ class _EstateMarketRegistrationState extends State<EstateMarketRegistration> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                CollectionSlideTransition(
-                                  children: const <Widget>[
-                                    CircleAvatar(
-                                      backgroundColor: Colors.blue,
-                                      radius: 6,
-                                    ),
-                                    CircleAvatar(
-                                      backgroundColor: Colors.red,
-                                      radius: 6,
-                                    ),
-                                    CircleAvatar(
-                                      backgroundColor: Colors.yellow,
-                                      radius: 6,
-                                    ),
-                                  ],
-                                ),
+                                appLoader()
+                                // CollectionSlideTransition(
+                                //   children: const <Widget>[
+                                //     CircleAvatar(
+                                //       backgroundColor: Colors.blue,
+                                //       radius: 6,
+                                //     ),
+                                //     CircleAvatar(
+                                //       backgroundColor: Colors.red,
+                                //       radius: 6,
+                                //     ),
+                                //     CircleAvatar(
+                                //       backgroundColor: Colors.yellow,
+                                //       radius: 6,
+                                //     ),
+                                //   ],
+                                // ),
                               ],
                             ),
                           )

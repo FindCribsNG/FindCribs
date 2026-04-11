@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
-import 'package:progress_indicators/progress_indicators.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../components/constants.dart';
@@ -142,22 +142,23 @@ class _RecommendedFavouriteState extends State<RecommendedFavourite> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              CollectionSlideTransition(
-                                children: const <Widget>[
-                                  CircleAvatar(
-                                    backgroundColor: Colors.blue,
-                                    radius: 6,
-                                  ),
-                                  CircleAvatar(
-                                    backgroundColor: Colors.red,
-                                    radius: 6,
-                                  ),
-                                  CircleAvatar(
-                                    backgroundColor: Colors.yellow,
-                                    radius: 6,
-                                  ),
-                                ],
-                              ),
+                              // CollectionSlideTransition(
+                              //   children: const <Widget>[
+                              //     CircleAvatar(
+                              //       backgroundColor: Colors.blue,
+                              //       radius: 6,
+                              //     ),
+                              //     CircleAvatar(
+                              //       backgroundColor: Colors.red,
+                              //       radius: 6,
+                              //     ),
+                              //     CircleAvatar(
+                              //       backgroundColor: Colors.yellow,
+                              //       radius: 6,
+                              //     ),
+                              //   ],
+                              // ),
+                              appLoader()
                             ],
                           ),
                         )

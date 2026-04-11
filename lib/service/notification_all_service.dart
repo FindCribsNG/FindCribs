@@ -8,8 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<List<NotificationModel>> getAllNotification() async {
   var prefs = await SharedPreferences.getInstance();
   var token = prefs.getString("token");
-  var response = await http
-      .get(Uri.parse("$baseUrl/notification"), headers: {
+  var response = await http.get(Uri.parse("$baseUrl/notification"), headers: {
     "Authorization": "$token",
   });
   var jsonResponse = jsonDecode(response.body);

@@ -1,12 +1,12 @@
 // ignore_for_file: avoid_print
 
+import 'package:findcribs/components/constants.dart';
 import 'package:findcribs/models/user_favourite_listing.dart';
 import 'package:flutter/material.dart';
 import 'package:findcribs/widgets/property_listings.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:nb_utils/nb_utils.dart';
-import 'package:progress_indicators/progress_indicators.dart';
 
 import '../../controller/user_favourited_listing_controller.dart';
 import '../../models/house_list_model.dart';
@@ -141,22 +141,23 @@ class _FavouriteListingScreenState extends State<FavouriteListingScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            CollectionSlideTransition(
-                              children: const <Widget>[
-                                CircleAvatar(
-                                  backgroundColor: Colors.blue,
-                                  radius: 6,
-                                ),
-                                CircleAvatar(
-                                  backgroundColor: Colors.red,
-                                  radius: 6,
-                                ),
-                                CircleAvatar(
-                                  backgroundColor: Colors.yellow,
-                                  radius: 6,
-                                ),
-                              ],
-                            ),
+                            appLoader()
+                            // CollectionSlideTransition(
+                            //   children: const <Widget>[
+                            //     CircleAvatar(
+                            //       backgroundColor: Colors.blue,
+                            //       radius: 6,
+                            //     ),
+                            //     CircleAvatar(
+                            //       backgroundColor: Colors.red,
+                            //       radius: 6,
+                            //     ),
+                            //     CircleAvatar(
+                            //       backgroundColor: Colors.yellow,
+                            //       radius: 6,
+                            //     ),
+                            //   ],
+                            // ),
                           ],
                         ),
                       )
